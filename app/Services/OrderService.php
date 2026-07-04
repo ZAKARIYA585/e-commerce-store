@@ -6,12 +6,16 @@ use App\Models\Coupon;
 use App\Models\InventoryMovement;
 use App\Models\Order;
 use App\Models\Payment;
+use App\Services\Payments\PaymentManager;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class OrderService
 {
-    public function __construct(private readonly CartService $cartService)
+    public function __construct(
+        private readonly CartService $cartService,
+        private readonly PaymentManager $paymentManager,
+    )
     {
     }
 
@@ -67,12 +71,14 @@ class OrderService
                 ]);
             }
 
+            $paymentPayload = $this->paymentManager->gateway($data['payment_method'])->prepare($order);
+
             Payment::query()->create([
                 'order_id' => $order->id,
-                'provider' => $data['payment_method'],
-                'status' => 'pending',
-                'amount' => $order->grand_total,
-                'payload' => ['prepared_for' => ['razorpay', 'stripe', 'cod']],
+                'provider' => $paymentPayload['provider'],
+                'status' => $paymentPayload['status'],
+                'amount' => $paymentPayload['amount'],
+                'payload' => $paymentPayload,
             ]);
 
             if ($coupon) {
