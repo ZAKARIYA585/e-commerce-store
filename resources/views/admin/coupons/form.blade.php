@@ -1,0 +1,9 @@
+@extends('layouts.admin')
+@section('title', $coupon->exists ? 'Edit Coupon' : 'New Coupon')
+@section('content')
+<h1 class="h2 mb-4">{{ $coupon->exists ? 'Edit Coupon' : 'New Coupon' }}</h1>
+<form method="POST" action="{{ $coupon->exists ? route('admin.coupons.update',$coupon) : route('admin.coupons.store') }}" class="card card-vintage p-4">
+@csrf @if($coupon->exists) @method('PUT') @endif @include('admin.partials.errors')
+<div class="row g-3"><div class="col-md-3"><label class="form-label">Code</label><input name="code" class="form-control" value="{{ old('code',$coupon->code) }}" required></div><div class="col-md-3"><label class="form-label">Type</label><select name="type" class="form-select"><option value="percentage" @selected(old('type',$coupon->type)=='percentage')>Percentage</option><option value="fixed" @selected(old('type',$coupon->type)=='fixed')>Fixed</option></select></div><div class="col-md-3"><label class="form-label">Value</label><input name="value" type="number" step="0.01" class="form-control" value="{{ old('value',$coupon->value) }}" required></div><div class="col-md-3"><label class="form-label">Minimum Order</label><input name="minimum_order_amount" type="number" step="0.01" class="form-control" value="{{ old('minimum_order_amount',$coupon->minimum_order_amount ?? 0) }}"></div><div class="col-md-3"><label class="form-label">Usage Limit</label><input name="usage_limit" type="number" class="form-control" value="{{ old('usage_limit',$coupon->usage_limit) }}"></div><div class="col-md-3"><label class="form-label">Expiry</label><input name="expires_at" type="date" class="form-control" value="{{ old('expires_at',optional($coupon->expires_at)->format('Y-m-d')) }}"></div><div class="col-12"><label><input type="checkbox" name="status" value="1" @checked(old('status',$coupon->status ?? true))> Active</label></div></div><button class="btn btn-vintage mt-4">Save</button>
+</form>
+@endsection

@@ -1,3 +1,124 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+    --paper: #f4ecd8;
+    --paper-soft: #fffaf0;
+    --paper-deep: #e7d7b9;
+    --ink: #34281c;
+    --muted-ink: #74624b;
+    --walnut: #6f4528;
+    --brass: #b08345;
+    --green: #52624a;
+    --danger: #9f3a2f;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--ink);
+    background:
+        linear-gradient(rgba(70, 48, 29, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(70, 48, 29, 0.035) 1px, transparent 1px),
+        var(--paper);
+    background-size: 28px 28px;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+a {
+    color: var(--walnut);
+}
+
+.navbar-vintage,
+.sidebar-vintage,
+.card-vintage,
+.table-vintage {
+    border: 1px solid rgba(52, 40, 28, 0.18);
+    background: rgba(255, 250, 239, 0.92);
+}
+
+.navbar-vintage {
+    border-width: 0 0 1px;
+}
+
+.sidebar-vintage {
+    min-height: calc(100vh - 73px);
+}
+
+.card-vintage {
+    border-radius: 8px;
+    box-shadow: 0 14px 36px rgba(52, 40, 28, 0.08);
+}
+
+.btn-vintage {
+    --bs-btn-color: #fff9ec;
+    --bs-btn-bg: var(--walnut);
+    --bs-btn-border-color: var(--walnut);
+    --bs-btn-hover-color: #fff9ec;
+    --bs-btn-hover-bg: #5d371f;
+    --bs-btn-hover-border-color: #5d371f;
+    --bs-btn-border-radius: 6px;
+}
+
+.btn-outline-vintage {
+    --bs-btn-color: var(--walnut);
+    --bs-btn-border-color: var(--walnut);
+    --bs-btn-hover-color: #fff9ec;
+    --bs-btn-hover-bg: var(--walnut);
+    --bs-btn-hover-border-color: var(--walnut);
+}
+
+.hero-vintage {
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(52, 40, 28, 0.85), rgba(52, 40, 28, 0.3)),
+        radial-gradient(circle at top right, rgba(176, 131, 69, 0.55), transparent 35%),
+        var(--walnut);
+    color: #fff9ec;
+}
+
+.store-title {
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: 0;
+}
+
+.kicker {
+    color: var(--brass);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.product-card img,
+.product-fallback {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.product-fallback {
+    display: grid;
+    place-items: center;
+    color: var(--muted-ink);
+    background: var(--paper-deep);
+}
+
+.stat-card {
+    border-left: 4px solid var(--brass);
+}
+
+.form-control,
+.form-select {
+    border-color: rgba(52, 40, 28, 0.25);
+    background-color: var(--paper-soft);
+}
+
+.badge-stock {
+    background: var(--green);
+}
+
+.badge-danger-vintage {
+    background: var(--danger);
+}
