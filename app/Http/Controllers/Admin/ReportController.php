@@ -3,11 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Exports\OrdersExport;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
-use Illuminate\Http\Response;
 use Illuminate\View\View;
+use Maatwebsite\Excel\Facades\Excel;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class ReportController extends Controller
 {
@@ -25,21 +29,16 @@ class ReportController extends Controller
         ]);
     }
 
-    public function export(string $type): Response
+    public function export(string $type): Response|BinaryFileResponse
     {
-        $rows = Order::with('user')->latest()->get()->map(fn (Order $order): array => [
-            $order->order_number,
-            $order->user?->name ?? 'Guest',
-            $order->status,
-            $order->grand_total,
-            $order->created_at->toDateString(),
-        ]);
-        $content = "Order,Customer,Status,Total,Date\n".$rows->map(fn ($row) => implode(',', $row))->implode("\n");
-        $extension = $type === 'pdf' ? 'txt' : 'csv';
+        if ($type === 'excel') {
+            return Excel::download(new OrdersExport(), 'orders-report.xlsx');
+        }
 
-        return response($content, 200, [
-            'Content-Type' => 'text/csv',
-            'Content-Disposition' => "attachment; filename=orders-report.{$extension}",
-        ]);
+        abort_unless($type === 'pdf', 404);
+
+        return Pdf::loadView('admin.reports.pdf', [
+            'orders' => Order::with('user')->latest()->get(),
+        ])->download('orders-report.pdf');
     }
 }

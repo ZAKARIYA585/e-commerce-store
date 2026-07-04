@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 class OrderController extends Controller
 {
@@ -21,10 +23,11 @@ class OrderController extends Controller
         return view('customer.orders.show', ['order' => $order->load('items.product', 'payment')]);
     }
 
-    public function invoice(Order $order): View
+    public function invoice(Order $order): Response
     {
         abort_unless($order->user_id === auth()->id() || auth()->user()?->isAdmin(), 403);
 
-        return view('customer.orders.invoice', ['order' => $order->load('items')]);
+        return Pdf::loadView('customer.orders.invoice', ['order' => $order->load('items')])
+            ->download("invoice-{$order->order_number}.pdf");
     }
 }
