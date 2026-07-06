@@ -12,7 +12,7 @@ class SettingRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()?->isSuperAdmin() ?? false;
+        return $this->user()?->isAdmin() ?? false;
     }
 
     /**
@@ -35,11 +35,11 @@ class SettingRequest extends FormRequest
             'shipping_charges' => ['required', 'numeric', 'min:0'],
             'smtp_host' => ['nullable', 'string', 'max:191'],
             'smtp_port' => ['nullable', 'integer', 'min:1'],
-            'social_links' => ['nullable', 'array'],
             'google_map' => ['nullable', 'string'],
             'seo_title' => ['nullable', 'string', 'max:191'],
             'seo_description' => ['nullable', 'string', 'max:500'],
             'maintenance_mode' => ['nullable', 'boolean'],
+            'maintenance_message' => ['nullable', 'string', 'max:500'],
             'theme_primary' => ['nullable', 'string', 'max:20'],
         ];
     }

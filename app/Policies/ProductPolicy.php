@@ -60,6 +60,6 @@ class ProductPolicy
      */
     public function forceDelete(User $user, Product $product): bool
     {
-        return $user->isSuperAdmin();
+        return $user->isAdmin();
     }
 }

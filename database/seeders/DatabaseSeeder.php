@@ -22,15 +22,15 @@ class DatabaseSeeder extends Seeder
     {
         $superAdmin = User::updateOrCreate(
             ['email' => 'superadmin@example.com'],
-            ['name' => 'Super Admin', 'role' => 'super_admin', 'is_active' => true, 'email_verified_at' => now(), 'password' => Hash::make('password')]
+            ['name' => 'Super Admin', 'role' => 'super_admin', 'is_active' => true, 'email_verified_at' => now(), 'password' => Hash::make('123456')]
         );
         User::updateOrCreate(
             ['email' => 'admin@example.com'],
-            ['name' => 'Store Admin', 'role' => 'admin', 'is_active' => true, 'email_verified_at' => now(), 'password' => Hash::make('password')]
+            ['name' => 'Store Admin', 'role' => 'admin', 'is_active' => true, 'email_verified_at' => now(), 'password' => Hash::make('123456')]
         );
         $customer = User::updateOrCreate(
             ['email' => 'customer@example.com'],
-            ['name' => 'Retail Customer', 'role' => 'customer', 'is_active' => true, 'email_verified_at' => now(), 'password' => Hash::make('password')]
+            ['name' => 'Retail Customer', 'role' => 'customer', 'is_active' => true, 'email_verified_at' => now(), 'password' => Hash::make('123456')]
         );
 
         $this->seedFeatures();
@@ -151,10 +151,29 @@ class DatabaseSeeder extends Seeder
             'seo_title' => 'Vintage General Store',
             'seo_description' => 'Premium everyday retail essentials with a vintage shopping experience.',
             'maintenance_mode' => false,
+            'maintenance_message' => 'We are improving the store experience. Please check back shortly.',
             'theme_primary' => '#6f4528',
+            'footer_about' => 'A warm retail general store for groceries, home essentials, beverages, snacks, and everyday household needs.',
+            'copyright_text' => 'All rights reserved.',
+            'hero_kicker' => 'Retail General Store',
+            'hero_title' => 'Daily essentials with old-world care.',
+            'hero_subtitle' => 'Groceries, home goods, snacks, and personal care products curated for reliable household shopping.',
+            'hero_button_text' => 'Shop Now',
+            'hero_button_url' => '/products',
+            'advertisement_enabled' => true,
+            'advertisement_text' => 'Free delivery on orders above ₹999. Fresh deals every week.',
+            'advertisement_button_text' => 'Shop Deals',
+            'advertisement_button_url' => '/products?sort=latest',
         ] as $key => $value) {
             Setting::setValue($key, $value, 'store', is_bool($value) ? 'boolean' : 'string');
         }
+
+        Setting::setValue('social_links', [
+            'facebook' => 'https://facebook.com',
+            'instagram' => 'https://instagram.com',
+            'whatsapp' => 'https://wa.me/919999999999',
+            'youtube' => 'https://youtube.com',
+        ], 'store', 'array');
     }
 
     private function address(): array
